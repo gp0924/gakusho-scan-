@@ -95,6 +95,8 @@
         <label class="gs-label">基本情報</label>
         <div class="gs-grid2">
           <div><label class="gs-label" style="font-size:11px;">氏名</label><input class="gs-input" id="gs-f-name" placeholder="山田 太郎"></div>
+          <div><label class="gs-label" style="font-size:11px;">大学名</label><input class="gs-input" id="gs-f-university" placeholder="例：〇〇大学"></div>
+          <div><label class="gs-label" style="font-size:11px;">学部</label><input class="gs-input" id="gs-f-faculty" placeholder="例：〇〇学部 〇〇学科"></div>
           <div><label class="gs-label" style="font-size:11px;">生年月日</label><input class="gs-input" id="gs-f-dob" type="date"></div>
           <div>
             <label class="gs-label" style="font-size:11px;">性別</label>
@@ -242,6 +244,8 @@
   // ---------- step 1 basic info ----------
   q('gs-basic-next-btn').addEventListener('click', function(){
     var name = q('gs-f-name').value.trim();
+    var university = q('gs-f-university').value.trim();
+    var faculty = q('gs-f-faculty').value.trim();
     var dob = q('gs-f-dob').value;
     var gradYear = parseInt(q('gs-f-gradyear').value, 10);
     var referrerId = q('gs-f-referrer').value.trim();
@@ -252,9 +256,9 @@
     var phone = q('gs-f-phone').value.trim();
     var email = q('gs-f-email').value.trim();
     var msg = q('gs-basic-msg');
-    if(!name || !dob || !gender || !gradYear || !referrerId || !phone || !email){
+    if(!name || !university || !faculty || !dob || !gender || !gradYear || !referrerId || !phone || !email){
       msg.style.color = 'var(--danger)';
-      msg.textContent = '氏名・生年月日・性別・卒業年度・紹介者ID・電話番号・メールアドレスは必須です';
+      msg.textContent = '氏名・大学名・学部・生年月日・性別・卒業年度・紹介者ID・電話番号・メールアドレスは必須です';
       return;
     }
     if(!statusChecked.length){
@@ -262,7 +266,7 @@
       msg.textContent = 'ステータスを1つ以上選択してください';
       return;
     }
-    state.basicInfo = { name:name, dob:dob, gender:gender, gradYear:gradYear, status:status, phone:phone, email:email, referrerId:referrerId };
+    state.basicInfo = { name:name, university:university, faculty:faculty, dob:dob, gender:gender, gradYear:gradYear, status:status, phone:phone, email:email, referrerId:referrerId };
     msg.style.color = 'var(--success)';
     msg.textContent = '基本情報を確認しました。証明書類を撮影・アップロードしてください。';
     q('gs-upload-card').style.display = 'block';
@@ -595,7 +599,7 @@
     var info = state.basicInfo;
     var evidenceType = document.querySelector('#gs-evidence-type-group input[name="gs-evidence"]:checked').value;
     var payload = {
-      name: info.name, dob: info.dob, gender: info.gender, gradYear: info.gradYear, status: info.status,
+      name: info.name, university: info.university, faculty: info.faculty, dob: info.dob, gender: info.gender, gradYear: info.gradYear, status: info.status,
       phone: info.phone, email: info.email, referrerId: info.referrerId,
       industry: industry, location: location, concerns: concerns,
       verifyStatus: state.status, detectedYear: state.bestGuess, detectionMethod: state.gradMethod,
@@ -625,7 +629,7 @@
   });
   q('gs-again-btn').addEventListener('click', function(){
     state.imgDataUrlHi=null; state.imgDataUrlLo=null; state.imgDataUrlOcr=null; state.ocrText=''; state.bestGuess=null; state.allYears=[]; state.status=null; state.basicInfo=null; state.detectedDob=null; state.dobStatus=null; state.gradMethod=null;
-    q('gs-f-name').value=''; q('gs-f-dob').value=''; q('gs-f-gradyear').value=''; q('gs-f-phone').value=''; q('gs-f-email').value='';
+    q('gs-f-name').value=''; q('gs-f-university').value=''; q('gs-f-faculty').value=''; q('gs-f-dob').value=''; q('gs-f-gradyear').value=''; q('gs-f-phone').value=''; q('gs-f-email').value='';
     q('gs-f-industry').value=''; q('gs-f-location').value=''; q('gs-f-concerns').value='';
     if(!q('gs-f-referrer').readOnly){ q('gs-f-referrer').value=''; }
     document.querySelectorAll('#gs-f-status-group input:checked').forEach(function(el){ el.checked = false; });
