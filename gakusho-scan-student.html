@@ -77,7 +77,7 @@
       <div class="gs-brand-mark">ID</div>
       <div class="gs-brand-text">
         <h1>学証スキャン</h1>
-        <p>学生登録プラットフォーム</p>
+        <p>学生登録プラットフォーム｜運営：グローパーソン合同会社</p>
       </div>
     </div>
   </div>
@@ -86,8 +86,8 @@
     <section id="gs-view-student">
       <div class="gs-steps">
         <span class="gs-step on" id="gs-s1">① 基本情報を入力</span>
-        <span class="gs-step" id="gs-s2">② 証明書類を撮影・選択</span>
-        <span class="gs-step" id="gs-s3">③ 判定結果を確認</span>
+        <span class="gs-step" id="gs-s2">② 学生証を撮影・添付</span>
+        <span class="gs-step" id="gs-s3">③ アンケートに回答</span>
         <span class="gs-step" id="gs-s4">④ 送信して登録完了</span>
       </div>
 
@@ -128,6 +128,10 @@
       </div>
 
       <div class="gs-card" id="gs-upload-card" style="display:none;">
+        <div style="background:var(--surface-alt); border-radius:8px; padding:.8rem 1rem; margin-bottom:1rem;">
+          <p style="margin:0 0 6px; font-size:13px; font-weight:700;">学生証をお願いしている理由</p>
+          <p class="gs-mini" style="margin:0;">対象の学生さん（在学中の方・卒業年度）かどうかを確認するためです。写真は撮影・添付していただくだけで、画面上で自動の読み取りや判定は行いません。運営スタッフが在籍確認のために確認します。情報の取り扱いは、送信前に表示される「個人情報の取り扱いについて」でご確認いただけます。</p>
+        </div>
         <label class="gs-label">提出する証明書類の種類</label>
         <div class="gs-status-group" id="gs-evidence-type-group" style="margin-bottom:1rem;">
           <label class="gs-status-opt"><input type="radio" name="gs-evidence" value="id" checked><span>学生証の写真</span></label>
@@ -136,7 +140,7 @@
         <label class="gs-label" id="gs-upload-label">学生証の写真</label>
         <div class="gs-drop" id="gs-drop">
           <input type="file" id="gs-file" accept="image/*" style="display:none;">
-          <p style="margin:0 0 10px; font-size:13px; color:var(--ink-soft);" id="gs-upload-hint">書類をまっすぐ・平らにして、明るい場所で光の反射（グレア）が入らないように撮影してください（有効期限の欄が写るとより正確です）</p>
+          <p style="margin:0 0 10px; font-size:13px; color:var(--ink-soft);" id="gs-upload-hint">書類をまっすぐ・平らにして、明るい場所で光の反射（グレア）が入らないように撮影してください（大学名・氏名・入学年度または有効期限が読めるように写してください）</p>
           <div class="gs-row" style="justify-content:center;">
             <button class="gs-btn gs-btn-primary" id="gs-camera-btn">📷 ガイド枠で撮影する</button>
             <button class="gs-btn gs-btn-ghost" id="gs-pick-btn">アルバムから選ぶ</button>
@@ -145,14 +149,11 @@
         <div id="gs-preview-wrap" style="display:none; margin-top:1rem;">
           <div class="gs-scanbox">
             <img id="gs-preview-img" alt="証明書類プレビュー">
-            <div class="gs-scanline" id="gs-scanline"></div>
           </div>
           <div class="gs-row" style="justify-content:center; margin-top:.8rem;">
             <button class="gs-btn gs-btn-ghost" id="gs-retake-btn">撮り直す</button>
-            <button class="gs-btn gs-btn-primary" id="gs-scan-btn">この写真を読み取る</button>
+            <button class="gs-btn gs-btn-primary" id="gs-scan-btn">この写真で次へ</button>
           </div>
-          <p class="gs-mini" id="gs-progress-label" style="text-align:center; margin-top:8px; display:none;"></p>
-          <div class="gs-progress" id="gs-progress-outer" style="display:none;"><div class="gs-progress-bar" id="gs-progress-bar"></div></div>
         </div>
       </div>
 
@@ -168,18 +169,8 @@
       </div>
 
       <div class="gs-card" id="gs-result-card" style="display:none;">
-        <div class="gs-row" style="justify-content:space-between;">
-          <label class="gs-label" style="margin:0;">卒業年度の判定</label>
-          <span id="gs-result-badge"></span>
-        </div>
-        <p class="gs-mini" id="gs-result-detail" style="margin:8px 0 10px;"></p>
-        <div class="gs-row" style="justify-content:space-between; margin-top:.6rem;">
-          <label class="gs-label" style="margin:0;">生年月日の判定</label>
-          <span id="gs-dob-badge"></span>
-        </div>
-        <p class="gs-mini" id="gs-dob-detail" style="margin:8px 0 10px;"></p>
-        <label class="gs-label">読み取った文字（確認用）</label>
-        <div class="gs-term" id="gs-ocr-term">-</div>
+        <p style="margin:0 0 4px; font-size:13px; font-weight:700;">学生証の写真を受け付けました</p>
+        <p class="gs-mini" style="margin:0 0 .6rem;">続けて、かんたんなアンケートにお答えください。</p>
         <label class="gs-label" style="margin-top:1rem;">見ている業界</label>
         <textarea class="gs-textarea" id="gs-f-industry" rows="2" placeholder="例：IT、金融、商社など"></textarea>
         <label class="gs-label" style="margin-top:.8rem;">希望勤務地</label>
@@ -208,13 +199,11 @@
         <button class="gs-btn gs-btn-ghost" id="gs-again-btn" style="margin-top:1rem;">別の学生を登録する</button>
       </div>
 
-      <p class="gs-note">※ OCR（自動文字読取）は完璧ではありません。判定結果に関わらず、疑わしい場合は必ずスタッフが目視でも確認してください。「要確認」「不一致」となった場合は書類を直接ご提示ください。</p>
       <p class="gs-note">運営：グローパーソン合同会社</p>
     </section>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
 <script>
 (function(){
   // ▼▼ デプロイ後に発行された「ウェブアプリのURL」をここに貼り付けてください ▼▼
@@ -271,7 +260,8 @@
     msg.textContent = '基本情報を確認しました。証明書類を撮影・アップロードしてください。';
     q('gs-upload-card').style.display = 'block';
     setStep(2);
-    openCameraGuide_(); // 起動できなければ何も起きず、手動の「ガイド枠で撮影する」ボタンから開ける
+    // カメラは自動で開かず、学生が説明を読んでから自分でボタンを押して開く
+    q('gs-upload-card').scrollIntoView({ behavior:'smooth', block:'start' });
   });
 
   // ---------- evidence type toggle ----------
@@ -298,7 +288,7 @@
     q('gs-file').value = '';
     q('gs-preview-wrap').style.display = 'none';
     q('gs-result-card').style.display = 'none';
-    await openCameraGuide_();
+    setStep(2);
   });
 
   // File または dataURL のどちらからでも画像を読み込めるようにする共通ヘルパー
@@ -334,36 +324,11 @@
     });
   }
 
-  // OCR専用：解像度を上げ、グレースケール化＋コントラスト強調することで、
-  // カードの背景色や光の反射（グレア）による文字の読み取りにくさを軽減する
-  function toOcrDataUrl(source, maxW){
-    return loadImage_(source).then(function(img){
-      var scale = Math.min(1, maxW / img.width);
-      var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
-      var canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      var ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      var imgData = ctx.getImageData(0, 0, w, h);
-      var d = imgData.data;
-      var contrast = 1.6;
-      for(var i = 0; i < d.length; i += 4){
-        var gray = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
-        var val = (gray - 128) * contrast + 128 + 12;
-        val = val < 0 ? 0 : (val > 255 ? 255 : val);
-        d[i] = d[i+1] = d[i+2] = val;
-      }
-      ctx.putImageData(imgData, 0, 0);
-      return canvas.toDataURL('image/jpeg', 0.92);
-    });
-  }
-
   // File でも撮影したdataURLでも同じ処理を通す共通ルート
   async function handleImageSource(source){
     var hi = await toScaledDataUrl(source, 1100, 0.85);
     var lo = await toScaledDataUrl(source, 480, 0.55);
-    var ocrReady = await toOcrDataUrl(source, 1600);
-    state.imgDataUrlHi = hi; state.imgDataUrlLo = lo; state.imgDataUrlOcr = ocrReady;
+    state.imgDataUrlHi = hi; state.imgDataUrlLo = lo;
     q('gs-preview-img').src = hi;
     q('gs-preview-wrap').style.display = 'block';
     q('gs-result-card').style.display = 'none';
@@ -412,164 +377,19 @@
     await handleImageSource(dataUrl);
   });
 
-  // ---------- OCR ----------
-  q('gs-scan-btn').addEventListener('click', async function(){
-    if(typeof Tesseract === 'undefined'){
-      alert('文字読み取り機能の読み込みに失敗しました。通信環境をご確認のうえ、再度お試しください。');
-      return;
-    }
-    var btn = this;
-    btn.disabled = true;
-    q('gs-scanline').classList.add('on');
-    q('gs-progress-outer').style.display = 'block';
-    q('gs-progress-label').style.display = 'block';
-    q('gs-progress-label').textContent = '準備中…';
-    q('gs-progress-bar').style.width = '0%';
-    try{
-      var result = await Tesseract.recognize(state.imgDataUrlOcr || state.imgDataUrlHi, 'jpn+eng', {
-        logger: function(m){
-          if(m.status === 'recognizing text'){
-            var pct = Math.round((m.progress||0) * 100);
-            q('gs-progress-bar').style.width = pct + '%';
-            q('gs-progress-label').textContent = '解析中… ' + pct + '%';
-          } else if(m.status){
-            q('gs-progress-label').textContent = statusLabel(m.status);
-          }
-        }
-      });
-      state.ocrText = (result && result.data && result.data.text) ? result.data.text.trim() : '';
-      finishScan();
-    } catch(err){
-      console.error(err);
-      q('gs-progress-label').textContent = '読み取りに失敗しました。もう一度お試しください';
-    } finally {
-      q('gs-scanline').classList.remove('on');
-      btn.disabled = false;
-    }
-  });
-  function statusLabel(s){
-    var map = { 'loading tesseract core':'エンジンを読み込み中…', 'initializing tesseract':'初期化中…', 'loading language traineddata':'言語データを読み込み中…', 'initializing api':'準備中…' };
-    return map[s] || s;
-  }
-
-  function getCurrentAcademicYear(){
-    var now = new Date();
-    var y = now.getFullYear();
-    var m = now.getMonth() + 1;
-    return (m >= 4) ? y : (y - 1);
-  }
-
-  function extractYears(text){
-    var lines = text.split(/\n/);
-    var priorityKeywords = ['有効','満了','迄','まで','卒業','期限','予定','在学','見込','終了'];
-    var priorityYear = null;
-    var allYears = [];
-    lines.forEach(function(line){
-      var matches = line.match(/20\d{2}/g);
-      if(matches){
-        matches.forEach(function(y){ if(allYears.indexOf(y) === -1) allYears.push(y); });
-        if(!priorityYear && priorityKeywords.some(function(k){ return line.indexOf(k) !== -1; })){
-          priorityYear = matches[matches.length-1];
-        }
-      }
-    });
-    var allYearsNum = allYears.map(Number).sort(function(a,b){ return a-b; });
-
-    // ① 直接「卒業予定」「在学」などの記載から見つかった年（最も信頼度が高い）
-    if(priorityYear){
-      return { allYears: allYearsNum, bestGuess: Number(priorityYear), method: 'direct' };
-    }
-
-    // ② 「入学」年度の記載から、標準4年制として卒業年度を逆算
-    var enrollLine = lines.find(function(l){ return l.indexOf('入学') !== -1 && /20\d{2}/.test(l); });
-    if(enrollLine){
-      var enrollYear = Number(enrollLine.match(/20\d{2}/)[0]);
-      return { allYears: allYearsNum, bestGuess: enrollYear + 4, method: 'estimated_enrollment' };
-    }
-
-    // ③ 「学年」（例：3年生）の記載から、現在の年度をもとに卒業年度を逆算
-    var gradeMatch = text.match(/([1-6])\s*年生/) || text.match(/学年[:：]?\s*([1-6])/);
-    if(gradeMatch){
-      var grade = Number(gradeMatch[1]);
-      var estimated = getCurrentAcademicYear() + (5 - grade);
-      return { allYears: allYearsNum, bestGuess: estimated, method: 'estimated_grade' };
-    }
-
-    // ④ どの手掛かりもない場合、書類内で見つかった最大の年を参考値として使う（信頼度は低い）
-    var fallback = allYearsNum.length ? allYearsNum[allYearsNum.length - 1] : null;
-    return { allYears: allYearsNum, bestGuess: fallback, method: fallback ? 'fallback_max' : null };
-  }
-
-  function extractDob(text){
-    var lines = text.split(/\n/);
-    var dobKeywords = ['生年月日','生年'];
-    var datePattern = /(19|20)\d{2}\s*[\/\-年.]\s*(1[0-2]|0?[1-9])\s*[\/\-月.]\s*([12]\d|3[01]|0?[1-9])/;
-    var candidateLine = lines.find(function(l){ return dobKeywords.some(function(k){ return l.indexOf(k) !== -1; }) && datePattern.test(l); });
-    var m = candidateLine ? candidateLine.match(datePattern) : text.match(datePattern);
-    if(!m) return { iso: null, foundKeyword: !!candidateLine };
-    var yyyy = m[0].match(/(19|20)\d{2}/)[0];
-    var mm = ('0' + m[2]).slice(-2);
-    var dd = ('0' + m[3]).slice(-2);
-    return { iso: yyyy + '-' + mm + '-' + dd, foundKeyword: !!candidateLine };
-  }
-
-  function finishScan(){
-    q('gs-progress-outer').style.display = 'none';
-    q('gs-progress-label').style.display = 'none';
-    var extraction = extractYears(state.ocrText);
-    state.allYears = extraction.allYears;
-    state.bestGuess = extraction.bestGuess;
-    state.gradMethod = extraction.method;
-    var status;
-    if(state.bestGuess === null || extraction.method === 'fallback_max'){
-      // 手掛かりが弱い推測値は「一致」と断定せず、必ずスタッフ確認に回す
-      status = 'review';
-    }
-    else if(state.basicInfo && state.bestGuess === state.basicInfo.gradYear){ status = 'ok'; }
-    else { status = 'ng'; }
-    state.status = status;
-
-    var dobExtraction = extractDob(state.ocrText);
-    state.detectedDob = dobExtraction.iso;
-    var dobStatus;
-    if(!dobExtraction.iso){ dobStatus = 'review'; }
-    else if(state.basicInfo && dobExtraction.iso === state.basicInfo.dob){ dobStatus = 'ok'; }
-    else { dobStatus = 'ng'; }
-    state.dobStatus = dobStatus;
-
-    q('gs-ocr-term').textContent = state.ocrText || '（文字を検出できませんでした）';
-    q('gs-result-badge').innerHTML = badgeHtml(status);
-
-    var methodNote = {
-      direct: '',
-      estimated_enrollment: '（「入学」年度の表示から標準4年制として推定した値です）',
-      estimated_grade: '（「学年」の表示から推定した値です）',
-      fallback_max: '（直接の手掛かりが見つからず、書類内の年表記から参考値として推測したものです。必ず内容をご確認ください）'
-    }[extraction.method] || '';
-
-    var detail;
-    if(state.bestGuess === null){ detail = '卒業年度を自動検出できませんでした。スタッフが書類を直接ご確認ください。'; }
-    else if(status === 'ok'){ detail = '検出した年（' + state.bestGuess + '年）' + methodNote + 'は、入力された卒業年度と一致しています。'; }
-    else if(status === 'ng'){ detail = '検出した年（' + state.bestGuess + '年）' + methodNote + 'は、入力された卒業年度（' + state.basicInfo.gradYear + '年）と一致していません。書類を直接ご確認ください。'; }
-    else { detail = '検出した年（' + state.bestGuess + '年）' + methodNote + 'の信頼度が低いため、要確認としています。スタッフが書類を直接ご確認ください。'; }
-    q('gs-result-detail').textContent = detail;
-
-    q('gs-dob-badge').innerHTML = badgeHtml(dobStatus);
-    var dobDetail;
-    if(dobStatus === 'ok'){ dobDetail = '検出した生年月日（' + state.detectedDob + '）は、入力内容と一致しています。'; }
-    else if(dobStatus === 'ng'){ dobDetail = '検出した生年月日（' + state.detectedDob + '）は、入力された生年月日（' + state.basicInfo.dob + '）と一致していません。書類を直接ご確認ください。'; }
-    else { dobDetail = '生年月日を自動検出できませんでした（書類に記載がない場合もあります）。スタッフが必要に応じて確認してください。'; }
-    q('gs-dob-detail').textContent = dobDetail;
-
+  // ---------- 写真の添付 → アンケートへ ----------
+  // 自動の文字読み取り（OCR）は精度が低く学生の不安につながるため廃止。
+  // GASに送る項目は変えず、判定系の項目は従来「読み取れなかった」場合と同じ値
+  // （要確認 / 空）を送り、スタッフが写真を目視で確認する運用にする。
+  q('gs-scan-btn').addEventListener('click', function(){
+    if(!state.imgDataUrlLo){ return; }
+    state.ocrText = ''; state.allYears = [];
+    state.bestGuess = null; state.gradMethod = null; state.status = 'review';
+    state.detectedDob = null; state.dobStatus = 'review';
     q('gs-result-card').style.display = 'block';
     setStep(3);
-  }
-
-  function badgeHtml(status){
-    var map = { ok:['入力内容と一致','ok'], ng:['入力内容と不一致','ng'], review:['要確認','review'] };
-    var m = map[status] || ['-','review'];
-    return '<span class="gs-badge gs-badge-'+m[1]+'">'+m[0]+'</span>';
-  }
+    q('gs-result-card').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
 
   // ---------- submit ----------
   q('gs-submit-btn').addEventListener('click', async function(){
@@ -622,13 +442,13 @@
     }
 
     q('gs-result-card').style.display = 'none';
-    q('gs-done-detail').innerHTML = badgeHtml(state.status) + '<br><br>スタッフの案内にしたがってお進みください。';
+    q('gs-done-detail').textContent = 'ご登録ありがとうございます。スタッフの案内にしたがってお進みください。';
     q('gs-done-card').style.display = 'block';
     setStep(4);
     btn.disabled = false;
   });
   q('gs-again-btn').addEventListener('click', function(){
-    state.imgDataUrlHi=null; state.imgDataUrlLo=null; state.imgDataUrlOcr=null; state.ocrText=''; state.bestGuess=null; state.allYears=[]; state.status=null; state.basicInfo=null; state.detectedDob=null; state.dobStatus=null; state.gradMethod=null;
+    state.imgDataUrlHi=null; state.imgDataUrlLo=null; state.ocrText=''; state.bestGuess=null; state.allYears=[]; state.status=null; state.basicInfo=null; state.detectedDob=null; state.dobStatus=null; state.gradMethod=null;
     q('gs-f-name').value=''; q('gs-f-university').value=''; q('gs-f-faculty').value=''; q('gs-f-dob').value=''; q('gs-f-gradyear').value=''; q('gs-f-phone').value=''; q('gs-f-email').value='';
     q('gs-f-industry').value=''; q('gs-f-location').value=''; q('gs-f-concerns').value='';
     if(!q('gs-f-referrer').readOnly){ q('gs-f-referrer').value=''; }
